@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "emporia-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+
+  // No id: `wrangler deploy` creates the namespace on first deploy.
+  "kv_namespaces": [{ "binding": "OAUTH_KV" }],
+
+  // Slows passphrase guessing: 10 attempts per minute per IP.
+  "ratelimits": [{ "name": "LOGIN_LIMITER", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }],
+
+  "secrets": { "required": ["EMPORIA_ACCOUNT", "EMPORIA_PASSWORD", "ACCESS_PASSPHRASE"] },
+
+  // Makes the upstream package log to the console instead of to files on disk.
+  "vars": { "MCP_SERVER_MODE": "remote" },
+
+  // Upstream's logger derives a log directory from import.meta.url at load time.
+  // Workers has no module URL, so give it a placeholder. Nothing is written there.
+  "define": { "import.meta.url": "\"file:///emporia/build/utils/log.js\"" }
+}

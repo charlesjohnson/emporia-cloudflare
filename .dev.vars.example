@@ -1,0 +1,3 @@
+EMPORIA_ACCOUNT=you@example.com
+EMPORIA_PASSWORD=your-emporia-password
+ACCESS_PASSPHRASE=at-least-20-random-characters
